@@ -1379,17 +1379,24 @@ input, textarea, select {
 @media (max-width: 48rem) { /* 768px */
     .hero_section {
         min-height: auto;
-        padding-top: calc(var(--nav_height) + 1.25rem);
+        padding-top: calc(var(--nav_height) + clamp(1.5rem, 5vw, 2.5rem));
         padding-bottom: 2rem;
     }
 
     .hero_stage {
         gap: 0;
         padding-top: 0;
-        padding-bottom: 1.5rem;
+        padding-bottom: clamp(2.5rem, 8vw, 3.5rem);
     }
 
-    /* Stacked Giant 2-Line Display Title */
+    .hero_glow {
+        top: clamp(9.25rem, 40vw, 13.5rem);
+        width: clamp(19rem, 84vw, 28rem);
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(245, 176, 196, 0.78) 0%, rgba(245, 176, 196, 0.36) 44%, rgba(255, 255, 255, 0) 72%);
+    }
+
+    /* Stacked 2-Line Display Title matching hero res.png */
     .hero_title {
         flex-direction: column;
         align-items: center;
@@ -1399,20 +1406,32 @@ input, textarea, select {
     }
 
     .hero_title_solid {
-        font-size: clamp(3.35rem, 16.5vw, 5.25rem);
-        line-height: 0.94;
+        font-size: clamp(3.65rem, 12.8vw, 4.25rem);
+        /* letter-spacing: -0.025em; */
+        line-height: 0.95;
     }
 
     .hero_title_script {
-        font-size: clamp(3.85rem, 19vw, 5.85rem);
+        font-size: clamp(3.65rem, 15.5vw, 5rem);
         line-height: 0.9;
-        margin-top: 1.45em;
+        margin-top: clamp(3.65rem, 16.5vw, 5.75rem);
+        margin-left: clamp(-1.65rem, -1.5vw, -1.75rem);
     }
 
-    /* Confine tulip to upper visual poster zone and fade bottom stem */
+    .hero_title_front .hero_title_solid {
+        -webkit-text-stroke: 1px var(--color_text_main);
+    }
+
+    /* Keep "Finest" cleanly behind the tulip stem and leaves */
+    .hero_title_front .hero_title_script {
+        color: transparent;
+        -webkit-text-stroke: 0 transparent;
+    }
+
+    /* Confine tulip to upper visual poster zone and fade bottom leaves */
     .hero_tulip_clip {
         position: absolute;
-        height: clamp(20.5rem, 86vw, 27rem);
+        height: clamp(18.5rem, 80vw, 25.5rem);
         top: 0;
         left: 0;
         right: 0;
@@ -1421,30 +1440,30 @@ input, textarea, select {
     }
 
     .hero_tulip_img {
-        top: clamp(2.1rem, 9.5vw, 3.6rem);
-        width: clamp(14.5rem, 64vw, 21rem);
+        top: clamp(1.15rem, 5.2vw, 2rem);
+        width: clamp(13rem, 58vw, 19.5rem);
         left: 50%;
         transform: translateX(-50%);
-        -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 54%, rgba(0, 0, 0, 0.35) 78%, transparent 98%);
-        mask-image: linear-gradient(to bottom, #000000 0%, #000000 54%, rgba(0, 0, 0, 0.35) 78%, transparent 98%);
+        -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 62%, rgba(0, 0, 0, 0.4) 80%, transparent 98%);
+        mask-image: linear-gradient(to bottom, #000000 0%, #000000 62%, rgba(0, 0, 0, 0.4) 80%, transparent 98%);
     }
 
     .hero_tulip_clip::after {
         content: "";
         position: absolute;
         inset: auto 0 0 0;
-        height: 42%;
-        background: linear-gradient(to top, var(--color_bg_page) 15%, rgba(255, 255, 255, 0.85) 58%, rgba(255, 255, 255, 0) 100%);
+        height: 36%;
+        background: linear-gradient(to top, var(--color_bg_page) 15%, rgba(255, 255, 255, 0.88) 58%, rgba(255, 255, 255, 0) 100%);
         pointer-events: none;
     }
 
-    /* Clear bottom row below the tulip bloom */
+    /* Clear bottom row below faded tulip leaves */
     .hero_bottom_row {
-        margin-top: clamp(9.5rem, 42vw, 14rem);
-        margin-bottom: 1.5rem;
+        margin-top: clamp(7.25rem, 31vw, 10.5rem);
+        margin-bottom: 0;
         flex-direction: column;
         align-items: flex-start;
-        gap: 1.25rem;
+        gap: 1.5rem;
     }
 
     .hero_copy {
@@ -1453,8 +1472,9 @@ input, textarea, select {
     }
 
     .hero_sub_title {
-        font-size: clamp(1.45rem, 6.2vw, 1.85rem);
-        line-height: 1.2;
+        font-size: clamp(1.375rem, 5.6vw, 1.75rem);
+        line-height: 1.22;
+        margin-bottom: 0.625rem;
         color: var(--color_text_main);
     }
 
@@ -1468,22 +1488,29 @@ input, textarea, select {
         max-width: 100%;
         align-items: stretch;
         text-align: center;
+        gap: 0.75rem;
     }
 
     .hero_cta_btn {
         width: 100%;
-        min-height: 3.125rem;
+        min-height: 3.25rem;
         font-size: var(--text_base);
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
+    .hero_cta_group .right_desc {
+        font-size: var(--text_sm);
+    }
+
     .hero_features_card {
-        display: grid;
-        /* grid-template-columns: repeat(2, minmax(0, 1fr)); */
-        gap: 0.875rem 0.75rem;
-        padding: 1rem;
+        width: calc(100% - (var(--container_gutter) * 2));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.875rem;
+        padding: 1rem 1.25rem;
     }
 
     .feat_divider {

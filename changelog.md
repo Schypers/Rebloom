@@ -4,6 +4,17 @@ All notable changes, bug fixes, UI enhancements, and structural refactors for th
 
 ---
 
+## [2026-11-26] - Mobile Hero Figma Alignment (`<= 48rem` / iPhone 16 `393px`)
+
+### 1. Mobile Hero Visual Fidelity (`assets/css/style.css`)
+- **Stacked Poster Layering (`hero res.png`)**:
+  - Kept `.hero_title_front .hero_title_solid` crisp with `-webkit-text-stroke: 1px var(--color_text_main)` over the top pink tulip petals, while disabling the front stroke on `.hero_title_front .hero_title_script` (`-webkit-text-stroke: 0 transparent`) so `"Finest"` sits cleanly behind the tulip stem and green leaves.
+  - Recentered `.hero_glow` inside the upper poster zone (`top: clamp(9.25rem, 40vw, 13.5rem)`) directly behind the bloom and `"Finest"`.
+  - Refined `"Decor At"` (`clamp(2.65rem, 12.8vw, 4.25rem)`), `"Finest"` (`clamp(3.25rem, 15.5vw, 5rem)` with `margin-top: clamp(3.65rem, 16.5vw, 5.75rem)`), tulip sizing/clipping, and `.hero_bottom_row` top clearance (`clamp(7.25rem, 31vw, 10.5rem)`) so the lower leaves fade smoothly into white directly above `"Turning Waste Into Something Beautiful"`.
+  - Preserved single-column stacked rows in `.hero_features_card` aligned with `--container_gutter` (`width: calc(100% - (var(--container_gutter) * 2))`), leaving desktop (`> 768px`), Navbar, and `index.html` DOM completely untouched.
+
+---
+
 ## [2026-11-24] - Hero Section Precision Restoration & Navbar Container Alignment
 
 ### 1. Global Navbar Container Edge Alignment (All 5 HTML Pages & `style.css`)

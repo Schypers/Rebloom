@@ -209,19 +209,6 @@
   padding-right: 2.25rem;
 }
 
-.item_tag_pill {
-  display: inline-block;
-  align-self: flex-start;
-  background-color: var(--color_soft_pink);
-  color: var(--color_primary_alt);
-  font-size: var(--text_2xs);
-  font-weight: 700;
-  padding: 0.25rem 0.625rem;
-  border-radius: var(--radius_pill);
-  letter-spacing: 0.3px;
-  text-transform: capitalize;
-}
-
 .item_title {
   font-size: var(--text_lg);
   font-weight: 700;
@@ -493,6 +480,11 @@
   transform: translateY(-1px);
 }
 
+.cart_mobile_back_link,
+.summary_continue_link {
+  display: none;
+}
+
 /* Rangkaian gaya kartu kolom kanan yang merangkum rincian perhitungan biaya pesanan. */
 .order_summary_column {
   position: sticky;
@@ -571,17 +563,6 @@
   font-size: var(--text_sm);
   font-weight: 700;
   color: var(--color_text_main);
-}
-
-.free_badge {
-  display: inline-block;
-  background-color: var(--color_soft_green);
-  color: var(--color_accent_green_dark);
-  font-size: var(--text_2xs);
-  font-weight: 800;
-  padding: 3px 0.625rem;
-  border-radius: var(--radius_pill);
-  letter-spacing: 0.4px;
 }
 
 .summary_divider_solid {
@@ -711,56 +692,125 @@
   }
 }
 
-@media (max-width: 40rem) { /* 640px */
+@media (max-width: 48rem) { /* 768px */
   .cart_page_wrapper {
-    padding-top: 5.5rem;
+    padding-top: calc(var(--nav_height) + 1.25rem);
     padding-bottom: 2.5rem;
+  }
+
+  .cart_page_container {
+    width: 100%;
+    padding: 0 var(--container_gutter);
   }
 
   .cart_header_bar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.25rem;
+    padding-bottom: 0;
     margin-bottom: 1.5rem;
+    border-bottom: none;
+  }
+
+  .cart_mobile_back_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    font-size: var(--text_xs);
+    font-weight: 700;
+    color: var(--color_text_dark);
+    margin-bottom: 0.25rem;
+    touch-action: manipulation;
+  }
+
+  .cart_eyebrow {
+    display: none;
   }
 
   .cart_main_title {
     font-size: 1.75rem;
   }
 
+  .continue_shopping_wrapper {
+    display: none;
+  }
+
   .cart_item_card {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem 0.5rem;
     padding: 1rem;
-  }
-
-  .item_top_row {
-    padding-right: 0;
-    align-items: center;
-  }
-
-  .item_meta_row {
-    justify-content: center;
-  }
-
-  .item_delete_btn {
-    top: 0.75rem;
-    right: 0.75rem;
+    text-align: left;
+    align-items: start;
   }
 
   .item_thumb {
+    grid-column: 1 / -1;
+    grid-row: 1;
     width: 100%;
-    max-width: 12rem;
+    max-width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .item_details {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .item_delete_btn {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    justify-self: end;
+    position: static;
+    padding: 0.125rem 0.25rem;
+    z-index: 2;
+  }
+
+  .item_top_row {
+    padding-right: 2.25rem;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .item_meta_row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.5rem;
   }
 
   .item_bottom_row {
-    flex-direction: column;
-    gap: 0.75rem;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
     width: 100%;
+    margin-top: 1.125rem;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .order_summary_card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .summary_total_val {
+    font-size: var(--text_lg);
+  }
+
+  .summary_continue_link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4375rem;
+    margin-top: 1.25rem;
+    font-size: var(--text_xs);
+    font-weight: 600;
+    color: var(--color_text_secondary);
+    align-self: center;
+    touch-action: manipulation;
   }
 
   .empty_cart_card {
@@ -770,19 +820,6 @@
 }
 
 @media (max-width: 30rem) { /* 480px */
-  .item_meta_row {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .order_summary_card {
-    padding: 1.25rem;
-  }
-
-  .summary_total_val {
-    font-size: 1.25rem;
-  }
-
   .proceed_checkout_btn {
     padding: 0.875rem;
     font-size: var(--text_sm);
@@ -790,16 +827,7 @@
 }
 
 @media (max-width: 24.5625rem) { /* 393px - iPhone 16 */
-  .cart_page_container {
-    width: 95%;
-  }
-
   .note_edit_input {
     width: 8rem;
-  }
-
-  .continue_shopping_btn {
-    width: 100%;
-    justify-content: center;
   }
 }

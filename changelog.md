@@ -4,6 +4,18 @@ All notable changes, bug fixes, UI enhancements, and structural refactors for th
 
 ---
 
+## [2026-11-29] - Mobile Receipt Page Alignment & Legacy Fee Cleanup (`<= 48rem` / iPhone 16 `393px`)
+
+### 1. Legacy Delivery/Fee Cleanup (`receipt.html`, `assets/js/receipt.js`, `assets/css/receipt.css`)
+- Removed all commented-out `DELIVERY MODE`, `Packaging & Recycling Fee`, and `Shipping Fee` markup in `receipt.html` and properly closed `.summary_rows`.
+- Cleaned unused delivery/fee translation keys and WhatsApp receipt lines in `assets/js/receipt.js`, and removed unused `.free_badge` CSS in `assets/css/receipt.css`.
+
+### 2. Mobile Receipt Layout (`<= 48rem` / `768px`)
+- Added desktop-hidden mobile continue links (`← Continue Shopping`) above `"Your Cart"` (`.cart_mobile_back_link`) and at the bottom of `.order_summary_card` (`.summary_continue_link`), hiding `.cart_eyebrow` and `.continue_shopping_wrapper` on mobile while leaving desktop (`> 768px`) intact.
+- Converted `.cart_item_card` to a 2-column CSS Grid on mobile with full-width `.item_thumb` (`aspect-ratio: 4 / 3`), hidden `.item_tag_pill`, trash delete button aligned on the title row, left-aligned vertical meta pills, and horizontal `UNIT PRICE` + `- 1 +` stepper row.
+
+---
+
 ## [2026-11-29] - Mobile Product Detail Page Alignment (`<= 48rem` / iPhone 16 `393px`)
 
 ### 1. Mobile Product Detail Layout (`assets/css/product.css`)

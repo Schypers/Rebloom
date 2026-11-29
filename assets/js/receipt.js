@@ -9,8 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
       pack_key: "regular",
       pack_name_en: "Flower Pot Regular",
       pack_name_id: "Pot Bunga Reguler",
-      category_en: "Handcrafted",
-      category_id: "Buatan Tangan",
       unit_price: 10000,
       image: "assets/images/Product_1.jpg",
     },
@@ -18,8 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
       pack_key: "bird_gift",
       pack_name_en: "Flower Bird Gift",
       pack_name_id: "Hadiah Bunga Spesial",
-      category_en: "Handcrafted",
-      category_id: "Buatan Tangan",
       unit_price: 12000,
       image: "assets/images/Product_2.jpg",
     },
@@ -27,8 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
       pack_key: "lamp_pot",
       pack_name_en: "Lamp Flower Pot",
       pack_name_id: "Pot Bunga Lampu LED",
-      category_en: "Recycled Plastic",
-      category_id: "Plastik Daur Ulang",
       unit_price: 15000,
       image: "assets/images/Product_3.jpg",
     },
@@ -54,13 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
       summary_heading: "Order Summary",
       summary_pay_method_lbl: "PAYMENT METHOD",
       summary_pay_method_val: "Cash Only (Pre-Order COD)",
-      summary_delivery_lbl: "DELIVERY MODE",
-      summary_delivery_val: "Direct Handover / WhatsApp Scheduled",
       summary_order_date_lbl: "ORDER DATE",
-      summary_pkg_fee_lbl: "Packaging & Recycling Fee",
-      summary_free_badge: "FREE",
-      summary_shipping_fee_lbl: "Shipping Fee",
-      summary_shipping_free_badge: "FREE (COD PICKUP)",
       summary_total_lbl: "Total",
       summary_cod_guarantee: "Secure Pre-Order COD By ReBloom",
       summary_checkout_btn: "Proceed to Checkout",
@@ -95,13 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
       summary_heading: "Ringkasan Pesanan",
       summary_pay_method_lbl: "METODE PEMBAYARAN",
       summary_pay_method_val: "Tunai Saja (Pre-Order COD)",
-      summary_delivery_lbl: "METODE PENGIRIMAN",
-      summary_delivery_val: "Serah Terima Langsung / Terjadwal via WhatsApp",
       summary_order_date_lbl: "TANGGAL PESANAN",
-      summary_pkg_fee_lbl: "Biaya Kemasan & Daur Ulang",
-      summary_free_badge: "GRATIS",
-      summary_shipping_fee_lbl: "Biaya Pengiriman",
-      summary_shipping_free_badge: "GRATIS (AMBIL COD)",
       summary_total_lbl: "Total",
       summary_cod_guarantee: "Pre-Order COD Aman Oleh ReBloom",
       summary_checkout_btn: "Lanjut ke Checkout",
@@ -265,7 +247,6 @@ document.addEventListener("DOMContentLoaded", () => {
             id: `item_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
             pack_key: pack_key,
             pack_name: parsed_order.pack_name || pack_meta.pack_name_en,
-            category: pack_meta.category_en,
             image: pack_meta.image,
             unit_price: Number(parsed_order.unit_price) || pack_meta.unit_price,
             quantity: Number(parsed_order.quantity) || 1,
@@ -420,18 +401,6 @@ document.addEventListener("DOMContentLoaded", () => {
           : pack_meta.pack_name_en
         : item.pack_name;
 
-      const localized_category = pack_meta
-        ? current_lang === "IDN"
-          ? pack_meta.category_id
-          : pack_meta.category_en
-        : item.pack_key === "lamp_pot"
-        ? current_lang === "IDN"
-          ? "Plastik Daur Ulang"
-          : "Recycled Plastic"
-        : current_lang === "IDN"
-        ? "Buatan Tangan"
-        : "Handcrafted";
-
       const color_name =
         item.selected_color || item.flower_color || "Sky Blue";
       const color_dot_hex = item.color_hex || "#0084FF";
@@ -484,7 +453,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="item_details">
           <div class="item_top_row">
-            <span class="item_tag_pill">${localized_category}</span>
             <h3 class="item_title">${localized_pack_name}</h3>
             <div class="item_meta_row">
               <div class="color_pill">
@@ -622,22 +590,16 @@ document.addEventListener("DOMContentLoaded", () => {
         wa_message =
           `Halo Admin ReBloom! Saya ingin memesan Pre-Order (Cash on Delivery):\n\n` +
           `*Tanggal Pesanan:* ${current_timestamp}\n` +
-          `*Metode Pembayaran:* Tunai Saja (Pre-Order COD)\n` +
-          `*Metode Pengiriman:* Serah Terima Langsung / Terjadwal via WhatsApp\n\n` +
+          `*Metode Pembayaran:* Tunai Saja (Pre-Order COD)\n\n` +
           `*Daftar Produk:*\n${items_text_block}` +
-          `*Biaya Kemasan & Daur Ulang:* GRATIS\n` +
-          `*Biaya Pengiriman:* GRATIS (AMBIL COD)\n` +
           `*Total:* ${formatted_grand_total}\n\n` +
           `Mohon konfirmasi detail pesanan pre-order saya. Terima kasih!`;
       } else {
         wa_message =
           `Hello ReBloom Admin! I would like to place a Pre-Order (Cash on Delivery):\n\n` +
           `*Order Date:* ${current_timestamp}\n` +
-          `*Payment Method:* Cash Only (Pre-Order COD)\n` +
-          `*Delivery Mode:* Direct Handover / WhatsApp Scheduled\n\n` +
+          `*Payment Method:* Cash Only (Pre-Order COD)\n\n` +
           `*Order Items:*\n${items_text_block}` +
-          `*Packaging & Recycling:* FREE\n` +
-          `*Shipping Fee:* FREE (COD PICKUP)\n` +
           `*Grand Total:* ${formatted_grand_total}\n\n` +
           `Please confirm my pre-order details. Thank you!`;
       }

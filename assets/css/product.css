@@ -502,13 +502,157 @@
 }
 
 @media (max-width: 48rem) { /* 768px */
+    #product_detail.prod_sec {
+        min-height: auto;
+        padding: calc(var(--nav_height) + 1rem) 0 2.5rem;
+    }
+
+    .prod_wrap {
+        gap: 1.25rem;
+    }
+
     .prod_main_box {
         height: auto;
-        min-height: 18.75rem;
+        aspect-ratio: 1 / 0.94;
+        border-radius: var(--radius_xl);
+    }
+
+    .prod_thumbs {
+        gap: 0.75rem;
+        margin-top: 0.75rem;
     }
 
     .prod_thumb {
-        height: 5rem;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        border-radius: var(--radius_md);
+        border: 1.5px solid transparent;
+    }
+
+    .prod_thumb:first-child {
+        border-color: var(--color_primary);
+    }
+
+    .prod_right {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 0.75rem;
+        width: 100%;
+    }
+
+    #product_detail .prod_title {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        font-size: clamp(1.5rem, 6.4vw, 1.875rem);
+        line-height: 1.2;
+        margin-bottom: 0.5rem;
+    }
+
+    .prod_desc {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: var(--text_sm);
+        line-height: 1.55;
+        margin: 0 0 0.875rem;
+    }
+
+    .prod_price_box {
+        grid-column: 1;
+        grid-row: 3;
+        align-items: baseline;
+        margin-bottom: 1.25rem;
+    }
+
+    .price_curr,
+    .price_val {
+        font-size: clamp(1.45rem, 6.2vw, 1.75rem);
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .prod_rating {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: end;
+        justify-content: flex-end;
+        gap: 0.375rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .prod_stars {
+        font-size: var(--text_xs);
+        gap: 0.125rem;
+    }
+
+    .prod_rate_txt {
+        font-size: var(--text_xs);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .custom_row {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 1.125rem;
+    }
+
+    .custom_lbl {
+        font-size: var(--text_sm);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .swatch_grp {
+        gap: 0.5rem;
+    }
+
+    .color_swatch {
+        width: 2.25rem;
+        height: 2.25rem;
+        min-width: 2.25rem;
+        min-height: 2.25rem;
+    }
+
+    .qty_btn {
+        padding: 0.4375rem 0.875rem;
+        font-size: var(--text_base);
+    }
+
+    .qty_val {
+        padding: 0.375rem 0.625rem;
+        font-size: var(--text_sm);
+    }
+
+    .note_sec {
+        grid-column: 1 / -1;
+        grid-row: 5;
+        margin-bottom: 1.25rem;
+    }
+
+    .note_inp {
+        padding: 0.8125rem 1rem;
+        border-radius: var(--radius_md);
+    }
+
+    .prod_sec_pay {
+        grid-column: 1 / -1;
+        grid-row: 6;
+        font-size: var(--text_xs);
+        margin-bottom: 0.875rem;
+    }
+
+    .prod_buy_btn {
+        grid-column: 1 / -1;
+        grid-row: 7;
+        padding: 0.9375rem 1.25rem;
+        font-size: var(--text_base);
+        font-weight: 700;
     }
 
     .rel_left {
@@ -516,67 +660,8 @@
     }
 }
 
-@media (max-width: 40rem) { /* 640px */
-    .custom_row {
-        flex-direction: column;
-        gap: 1.25rem;
-    }
-
-    .color_swatch {
-        width: 2.5rem;
-        height: 2.5rem;
-        min-width: 2.5rem;
-        min-height: 2.5rem;
-    }
-
-    .qty_btn {
-        padding: 0.625rem 1.125rem;
-    }
-}
-
-@media (max-width: 30rem) { /* 480px */
-    #product_detail.prod_sec {
-        padding: 5.5rem 0 2.5rem;
-    }
-
-    .prod_main_box {
-        min-height: 15rem;
-        border-radius: var(--radius_lg);
-    }
-
-    .prod_thumbs {
-        gap: 0.625rem;
-        margin-top: 0.75rem;
-    }
-
-    .prod_thumb {
-        height: 4.25rem;
-    }
-
-    .prod_buy_btn {
-        padding: 0.875rem;
-        font-size: var(--text_base);
-    }
-}
-
 @media (max-width: 24.5625rem) { /* 393px - iPhone 16 */
-    #product_detail .prod_title {
-        font-size: 1.625rem;
-    }
-
-    .price_curr {
-        font-size: 1.25rem;
-    }
-
-    .price_val {
-        font-size: 2.25rem;
-    }
-
     .rel_title {
         font-size: 1.625rem;
-    }
-
-    .swatch_grp {
-        gap: 0.5rem;
     }
 }

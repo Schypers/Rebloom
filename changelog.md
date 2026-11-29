@@ -4,6 +4,16 @@ All notable changes, bug fixes, UI enhancements, and structural refactors for th
 
 ---
 
+## [2026-11-29] - Mobile Product Detail Page Alignment (`<= 48rem` / iPhone 16 `393px`)
+
+### 1. Mobile Product Detail Layout (`assets/css/product.css`)
+- **Scoped Mobile Product Styles (`@media (max-width: 48rem)`)**:
+  - Updated `.prod_main_box` (`aspect-ratio: 1 / 0.94`) and `.prod_thumbs` / `.prod_thumb` (`aspect-ratio: 1 / 1`) with an active `1.5px solid var(--color_primary)` border on `.prod_thumb:first-child`.
+  - Applied a 2-column CSS Grid on `.prod_right` so `.prod_price_box` (`Rp 10.000` at unified bold scale) and `.prod_rating` (`5.0 | 12 Reviews`) sit side-by-side immediately below `.prod_desc`.
+  - Kept `.custom_row` horizontal (`flex-direction: row; justify-content: space-between`) so `Flower Color` swatches and `Quantity` capsule align side-by-side across `360px`–`440px` (`product.html`, `product_2.html`, `product_3.html`), leaving desktop (`> 768px`) untouched.
+
+---
+
 ## [2026-11-29] - Mobile Contact Section Alignment (`<= 48rem` / iPhone 16 `393px`)
 
 ### 1. Mobile Contact Layout & Form Alignment (`assets/css/style.css`)

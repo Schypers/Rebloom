@@ -4,6 +4,16 @@ All notable changes, bug fixes, UI enhancements, and structural refactors for th
 
 ---
 
+## [2026-11-29] - Mobile Contact Section Alignment (`<= 48rem` / iPhone 16 `393px`)
+
+### 1. Mobile Contact Layout & Form Alignment (`assets/css/style.css`)
+- **Scoped Mobile Contact Styles (`@media (max-width: 48rem)`)**:
+  - Set `.contact_box { align-items: stretch; gap: 1.75rem; }` and `.contact_left, .contact_right { width: 100%; }` so header and form span the full container width cleanly.
+  - Centered `.contact_title` (`clamp(1.75rem, 7.2vw, 2rem)`), `.contact_sub` (`var(--text_sm)`), and `.contact_wa_btn` while keeping `.contact_logo_box` hidden on mobile.
+  - Left-aligned `.contact_right` and `.form_lbl` (`font-weight: 700; font-size: var(--text_sm)`), stacked `.form_row` vertically (`gap: 1.125rem`), and preserved `.form_inp` gray fill / red-border `:focus` transition and matching `0.625rem` radius on `.contact_submit_btn`.
+
+---
+
 ## [2026-11-26] - Mobile Hero Figma Alignment (`<= 48rem` / iPhone 16 `393px`)
 
 ### 1. Mobile Hero Visual Fidelity (`assets/css/style.css`)

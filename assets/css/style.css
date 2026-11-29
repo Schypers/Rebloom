@@ -1522,15 +1522,82 @@ input, textarea, select {
         padding: 0.25rem;
     }
 
+    .vm::after {
+        display: none;
+    }
+
+    .about_title::before {
+        display: none;
+    }
+
+    .contact_sec {
+        padding: 3rem 0 4rem 0;
+    }
+
+    .contact_box {
+        align-items: stretch;
+        gap: 1.75rem;
+    }
+
+    .contact_left,
+    .contact_right {
+        width: 100%;
+    }
+
+    .contact_logo_box {
+        display: none;
+    }
+
+    .contact_title {
+        font-size: clamp(1.75rem, 7.2vw, 2rem);
+        line-height: 1.2;
+        margin-bottom: 0.625rem;
+        text-align: center;
+    }
+
+    .contact_sub {
+        font-size: var(--text_sm);
+        margin-bottom: 1.25rem;
+        text-align: center;
+    }
+
+    .contact_wa_btn {
+        justify-content: center;
+        font-size: var(--text_base);
+        font-weight: 700;
+    }
+
+    .contact_wa_btn i {
+        font-size: 1.25rem;
+    }
+
+    .contact_right {
+        text-align: left;
+    }
+
+    .contact_form {
+        gap: 1.125rem;
+    }
+
     .form_row {
         flex-direction: column;
+        gap: 1.125rem;
+    }
+
+    .form_grp {
+        gap: 0.5rem;
+    }
+
+    .form_lbl {
+        text-align: left;
+        font-size: var(--text_sm);
+        font-weight: 700;
     }
 
     .about_title,
     .why_heading,
     .prod_heading,
-    .faq_heading,
-    .contact_title {
+    .faq_heading {
         font-size: clamp(1.625rem, 5vw, 1.875rem);
     }
 }

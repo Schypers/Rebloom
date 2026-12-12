@@ -530,9 +530,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ==========================================
-  // 9. WhatsApp Pre-Order COD Checkout
-  // ==========================================
+
+
   if (proceed_checkout_btn) {
     proceed_checkout_btn.addEventListener("click", async () => {
       const cart_items = get_cart_items();

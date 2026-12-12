@@ -1,4 +1,3 @@
-// Menjalankan script setelah HTML selesai dimuat.
 document.addEventListener("DOMContentLoaded", () => {
 
   // Kamus data terjemahan untuk konten teks dalam Bahasa Inggris dan Bahasa Indonesia.
@@ -170,23 +169,21 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   };
 
-  // Mengecek bahasa pengguna dari localStorage atau mengembalikan bahasa Inggris sebagai default.
+
   function get_saved_lang() {
     const saved_lang = localStorage.getItem("rebloom_lang");
     return saved_lang === "IDN" || saved_lang === "ENG" ? saved_lang : "ENG";
   }
 
-  // Menerapkan teks terjemahan ke seluruh halaman.
+
   function apply_page_translation(target_lang) {
     const translations =
       landing_translations[target_lang] || landing_translations.ENG;
-    // Mengecek satu per satu elemen yang punya atribut data-i18n dan mengganti kontennya dengan terjemahan yang sesuai.
     const translatable_elements = document.querySelectorAll("[data-i18n]");
     translatable_elements.forEach((element) => {
       const key = element.getAttribute("data-i18n");
       const translation = translations[key];
       if (translation !== undefined) {
-        // Percabangan untuk merender elemen terjemahan sebagai HTML jika memuat tag atau sebagai teks polos.
         if (translation.includes("<") && translation.includes(">")) {
           element.innerHTML = translation;
         } else {
@@ -195,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // mengecek untuk translate elemen placeholder yg ada data-i18n-placeholder.
+
     const placeholder_elements = document.querySelectorAll(
       "[data-i18n-placeholder]"
     );
@@ -208,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Menyimpan bahasa pilihan ke penyimpanan lokal, memperbarui atribut HTML, dan menyegarkan tampilan tombol.
+
   function set_active_lang(target_lang) {
     const safe_lang =
       target_lang === "IDN" || target_lang === "ENG" ? target_lang : "ENG";
@@ -230,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
     apply_page_translation(safe_lang);
   }
 
-  // Memasang event listener pada setiap tombol pilihan bahasa serta mengaktifkan bahasa awal.
+
   function init_language_switcher() {
     const lang_buttons = document.querySelectorAll(".lang_switch .lang_btn");
     if (lang_buttons.length > 0) {
@@ -247,12 +244,12 @@ document.addEventListener("DOMContentLoaded", () => {
     set_active_lang(initial_lang);
   }
 
-  // untuk mendeteksi navigasi aktif pas saat posisi gulir jendela browser.
+
+
   const nav_sections = document.querySelectorAll("section[id]");
   const nav_links = document.querySelectorAll(".nav_link");
 
   if (nav_sections.length > 0 && nav_links.length > 0) {
-    // Event listener scroll untuk mendeteksi section yang sedang terlihat dan memperbarui indikator menu navigasi.
     window.addEventListener("scroll", () => {
       let current_section_id = "";
       const scroll_position = window.scrollY + 200;
@@ -277,7 +274,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Logika interaktivitas daftar pertanyaan umum (FAQ) dengan mekanisme akordeon.
+
+
   const faq_items = document.querySelectorAll(".faq_item");
   if (faq_items.length > 0) {
     faq_items.forEach((item) => {
@@ -286,7 +284,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!q_header) return;
 
-      // Event listener klik pada judul pertanyaan untuk membuka atau menutup panel jawaban.
       q_header.addEventListener("click", () => {
         const is_active = item.classList.contains("active");
 
@@ -298,7 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
 
-        // Percabangan untuk membuka panel pertanyaan terpilih jika status sebelumnya tertutup.
+
         if (!is_active) {
           item.classList.add("active");
           if (q_icon) {
@@ -309,15 +306,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Penanganan pengiriman formulir kontak yang dialihkan langsung menuju pesan WhatsApp admin.
+
+
   const contact_form = document.getElementById("contact_form");
   const admin_wa_number = "6282132829795";
 
-  // Menyusun tautan URL WhatsApp API beserta format teks pesan otomatis sesuai pilihan bahasa.
   function build_contact_wa_url(sender_name, sender_email, sender_message, lang) {
     let wa_message_lines = [];
 
-    // Percabangan untuk memilih template format pesan WhatsApp dalam Bahasa Indonesia atau Bahasa Inggris.
     if (lang === "IDN") {
       wa_message_lines = [
         "Halo Admin ReBloom! Saya ingin bertanya melalui formulir kontak website:",
@@ -348,7 +344,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // Fungsi penangan submit untuk memvalidasi kolom input formulir dan membuka tautan pesan WhatsApp.
+
+
   function handle_contact_submit(submit_event) {
     submit_event.preventDefault();
 
@@ -366,7 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sender_email = email_input ? email_input.value.trim() : "";
     const sender_message = msg_input ? msg_input.value.trim() : "";
 
-    // Percabangan validasi untuk memastikan seluruh kolom input wajib telah diisi sebelum memproses formulir.
+
     if (!sender_name) {
       if (name_input) name_input.focus();
       return;
@@ -392,7 +389,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const wa_window = window.open(wa_url, "_blank");
 
-    // Percabangan penanganan fallback jika jendela baru WhatsApp diblokir oleh browser.
     if (!wa_window) {
       window.location.href = wa_url;
     }
@@ -400,12 +396,12 @@ document.addEventListener("DOMContentLoaded", () => {
     contact_form.reset();
   }
 
-  // Memasang event listener submit pada elemen formulir kontak untuk menangani pengiriman pesan.
   if (contact_form) {
     contact_form.addEventListener("submit", handle_contact_submit);
   }
 
-  // Mengelola navigasi seluler (tombol hamburger dan drawer menu).
+
+
   function init_mobile_nav() {
     const menu_btn = document.querySelector(".nav_menu_btn");
     const nav_menu = document.querySelector(".nav_mid");
@@ -447,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Memulai inisialisasi fitur pengalih bahasa dan navigasi seluler saat dokumen telah siap.
+
   init_language_switcher();
   init_mobile_nav();
 });

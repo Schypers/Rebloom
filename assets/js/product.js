@@ -566,9 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // ==========================================
   // WhatsApp Contact Form Handoff Handler
-  // ==========================================
   const contact_form = document.getElementById("contact_form");
   const admin_wa_number = "6282132829795";
 

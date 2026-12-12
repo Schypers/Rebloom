@@ -1,6 +1,3 @@
-/* ═══ ReBloom Shopping Cart & Order Receipt Styles ═══ */
-
-/* Pembungkus halaman utama keranjang belanja beserta penataan judul dan indikator jumlah item. */
 .cart_page_wrapper {
   flex: 1;
   padding-top: 6.875rem;
@@ -9,7 +6,7 @@
 }
 
 .cart_page_container {
-  width: 76%;
+  width: 75%;
   max-width: var(--container_max);
   margin: 0 auto;
 }
@@ -60,7 +57,7 @@
   color: var(--color_primary_alt);
 }
 
-/* Tata letak dan gaya kartu informasi ketika keranjang belanja masih dalam kondisi kosong. */
+/* Tata letak dan gaya kartu informasi kondisi kosong. */
 .empty_cart_section {
   width: 100%;
 }
@@ -143,7 +140,7 @@
   font-size: var(--text_sm);
 }
 
-/* Tata letak kisi dua kolom untuk menampilkan daftar produk pesanan dan ringkasan transaksi. */
+/* Tata letak berisi*/
 .populated_cart_section {
   width: 100%;
 }
@@ -155,7 +152,7 @@
   align-items: flex-start;
 }
 
-/* Rangkaian gaya untuk kolom kiri yang menampilkan daftar kartu item belanjaan. */
+
 .cart_items_column {
   display: flex;
   flex-direction: column;
@@ -283,7 +280,7 @@
   color: var(--color_primary_alt);
 }
 
-/* Tampilan formulir pengeditan catatan pesanan kustom secara langsung di dalam kartu produk. */
+
 .note_edit_form {
   display: inline-flex;
   align-items: center;
@@ -337,7 +334,7 @@
   color: var(--color_primary_alt);
 }
 
-/* Gaya tombol untuk menghapus item produk dari daftar belanja keranjang. */
+
 .item_delete_btn {
   border: none;
   background: transparent;
@@ -359,7 +356,7 @@
   background-color: var(--color_soft_pink);
 }
 
-/* Penataan baris bawah kartu produk yang menyajikan label harga satuan produk. */
+
 .item_bottom_row {
   margin-top: 0.875rem;
   padding-top: 0.875rem;
@@ -389,7 +386,7 @@
   color: var(--color_text_main);
 }
 
-/* Pengaturan komponen pengubah jumlah kuantitas produk dengan tombol tambah dan kurang. */
+
 .qty_stepper {
   display: inline-flex;
   align-items: center;
@@ -452,7 +449,7 @@
   background-color: var(--color_soft_green_hover);
 }
 
-/* Gaya tombol sekunder untuk kembali ke katalog produk dan melanjutkan belanja. */
+
 .continue_shopping_wrapper {
   margin-top: 0.75rem;
 }
@@ -485,7 +482,7 @@
   display: none;
 }
 
-/* Rangkaian gaya kartu kolom kanan yang merangkum rincian perhitungan biaya pesanan. */
+
 .order_summary_column {
   position: sticky;
   top: 6.25rem;
@@ -589,7 +586,7 @@
   color: var(--color_text_main);
 }
 
-/* Kotak lencana pemberitahuan garansi metode pembayaran Cash On Delivery (COD). */
+
 .cod_guarantee_box {
   background-color: var(--color_soft_green);
   border: 1px solid var(--color_soft_green_border);
@@ -613,7 +610,7 @@
   color: var(--color_success_dark);
 }
 
-/* Gaya tombol utama untuk memproses pembayaran dan mengarahkan pesanan ke WhatsApp. */
+
 .proceed_checkout_btn {
   border: none;
   width: 100%;
@@ -655,7 +652,7 @@
   line-height: 1.5;
 }
 
-/* Penataan bilah kaki halaman penutup yang menampilkan informasi hak cipta. */
+
 .footer_bar {
   background-color: var(--color_bg_page);
   border-top: 1px solid var(--color_border);
@@ -816,6 +813,10 @@
   .empty_cart_card {
     padding: 2.5rem 1.25rem;
     margin: 1.5rem auto;
+  }
+
+  .fa-shield-halved {
+    display: none;
   }
 }
 
